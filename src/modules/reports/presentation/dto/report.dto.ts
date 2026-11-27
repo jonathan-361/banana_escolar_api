@@ -35,6 +35,12 @@ export class CreateReportDto {
   @IsOptional()
   @IsEnum(Priority)
   prioridad?: Priority;
+
+  @ApiPropertyOptional({ example: 2, description: 'ID del técnico disponible seleccionado.' })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  tecnicoId?: number;
 }
 
 export class ListReportsQueryDto {

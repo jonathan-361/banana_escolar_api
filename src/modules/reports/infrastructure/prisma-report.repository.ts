@@ -95,6 +95,8 @@ export class PrismaReportRepository implements ReportRepository {
           folio,
           usuarioId: data.usuarioId,
           categoriaId: data.categoriaId,
+          tecnicoId: data.tecnicoId ?? null,
+          asignadoEn: data.tecnicoId ? new Date() : null,
           descripcion: data.descripcion,
           ubicacion: data.ubicacion,
           prioridad: data.prioridad,
@@ -252,7 +254,7 @@ export class PrismaReportRepository implements ReportRepository {
       FROM usuarios u
       LEFT JOIN reportes r
         ON r.tecnico_id = u.id AND r.estado <> 'completado'
-      WHERE u.rol = 'TECNICO' AND u.activo = 1
+      WHERE u.rol = 'TECNICO' AND u.activo = 1 AND u.disponible = 1
       GROUP BY u.id
       ORDER BY COUNT(r.id) ASC, u.id ASC
       LIMIT 1
@@ -260,10 +262,12 @@ export class PrismaReportRepository implements ReportRepository {
     return rows[0]?.id ?? null;
   }
 
-  async findActiveTechnician(id: number): Promise<{ id: number; nombre: string } | null> {
+  async findActiveTechnician(
+    id: number,
+  ): Promise<{ id: number; nombre: string; disponible: boolean } | null> {
     return this.prisma.user.findFirst({
       where: { id, rol: 'TECNICO', activo: true },
-      select: { id: true, nombre: true },
+      select: { id: true, nombre: true, disponible: true },
     });
   }
 }

@@ -91,8 +91,9 @@ describe('report.rules', () => {
       expect(canUploadAttachment(actor('TECNICO', 5), report()).ok).toBe(false);
     });
 
-    it('los técnicos no crean reportes', () => {
+    it('solo los solicitantes crean reportes', () => {
       expect(canCreateReport(actor('TECNICO')).ok).toBe(false);
+      expect(canCreateReport(actor('ADMIN')).ok).toBe(false);
       expect(canCreateReport(actor('USUARIO')).ok).toBe(true);
     });
   });

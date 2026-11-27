@@ -27,9 +27,9 @@ export function canViewReport(actor: Actor, report: ReportRecord): RuleResult {
 }
 
 export function canCreateReport(actor: Actor): RuleResult {
-  return actor.rol === 'USUARIO' || actor.rol === 'ADMIN'
+  return actor.rol === 'USUARIO'
     ? OK
-    : { ok: false, reason: 'Solo usuarios y administradores pueden crear reportes.' };
+    : { ok: false, reason: 'Solo los solicitantes pueden crear reportes.' };
 }
 
 export function canAssign(actor: Actor): RuleResult {

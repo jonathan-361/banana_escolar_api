@@ -66,6 +66,7 @@ export interface ReportRecord {
 export interface CreateReportData {
   usuarioId: number;
   categoriaId: number;
+  tecnicoId?: number;
   descripcion: string;
   ubicacion: string;
   prioridad: Priority;
@@ -91,5 +92,5 @@ export interface ReportRepository {
   changeStatus(id: number, status: ReportStatus): Promise<ReportRecord>;
   resolve(id: number, data: ResolveReportData): Promise<ReportRecord>;
   findLeastLoadedTechnician(): Promise<number | null>;
-  findActiveTechnician(id: number): Promise<{ id: number; nombre: string } | null>;
+  findActiveTechnician(id: number): Promise<{ id: number; nombre: string; disponible: boolean } | null>;
 }

@@ -8,6 +8,7 @@ import { toReportEventData } from './report-event.mapper';
 
 export interface CreateReportCommand {
   categoriaId: number;
+  tecnicoId?: number;
   descripcion: string;
   ubicacion: string;
   prioridad?: Priority;
@@ -33,9 +34,20 @@ export class CreateReportUseCase {
       throw new BadRequestException('La ubicación debe tener al menos 3 caracteres.');
     }
 
+    if (command.tecnicoId != null) {
+      const technician = await this.repository.findActiveTechnician(command.tecnicoId);
+      if (!technician) {
+        throw new BadRequestException('El técnico seleccionado no existe o no está activo.');
+      }
+      if (!technician.disponible) {
+        throw new BadRequestException('El técnico seleccionado está ocupado en este momento.');
+      }
+    }
+
     const report = await this.repository.create({
       usuarioId: actor.id,
       categoriaId: command.categoriaId,
+      tecnicoId: command.tecnicoId,
       descripcion,
       ubicacion,
       prioridad: suggestPriority('', descripcion, command.prioridad),

@@ -17,6 +17,7 @@ export interface PublicUser {
   correo: string;
   rol: Role;
   activo: boolean;
+  disponible: boolean;
   creadoEn: string;
 }
 
@@ -57,6 +58,7 @@ export class AuthService {
       correo: user.correo,
       rol: user.rol,
       activo: user.activo,
+      disponible: user.disponible,
       creadoEn: user.creadoEn.toISOString(),
     };
   }
