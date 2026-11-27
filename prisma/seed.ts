@@ -145,6 +145,8 @@ async function seedUsers(): Promise<{ admins: number[]; technicians: number[]; r
 
   for (let index = 1; index <= 8; index += 1) {
     const correo = `tecnico${index}@banana.local`;
+    // Los primeros 6 técnicos arrancan disponibles; los 2 últimos ocupados (demo)
+    const disponible = index <= 6;
     const user = await prisma.user.upsert({
       where: { correo },
       create: {
@@ -152,8 +154,9 @@ async function seedUsers(): Promise<{ admins: number[]; technicians: number[]; r
         correo,
         passwordHash: techPassword,
         rol: Role.TECNICO,
+        disponible,
       },
-      update: { rol: Role.TECNICO, activo: true },
+      update: { rol: Role.TECNICO, activo: true, disponible },
     });
     technicians.push(user.id);
   }
