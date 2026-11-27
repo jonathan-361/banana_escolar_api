@@ -48,3 +48,6 @@ temp/
 
 # Package manager
 .pnpm-store/
+
+exportar-proyecto.ps1
+backend_completo.md
